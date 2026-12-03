@@ -21,8 +21,8 @@ type BoolPermutations = Readonly<Record<string, boolean>>;
 // Use array because it's easier with recursion
 function* generateBoolPermutationsIterator(
 	variables: readonly string[],
-	offset = 0,
-	accumulator: BoolPermutations = {},
+	offset: number,
+	accumulator: BoolPermutations,
 ): Iterable<BoolPermutations> {
 	const variable0 = variables[offset];
 	++offset;
@@ -46,4 +46,4 @@ function* generateBoolPermutationsIterator(
 export const generateBoolPermutations = (
 	variables: ReadonlySet<string>,
 ): Iterable<BoolPermutations> =>
-	generateBoolPermutationsIterator([...variables]);
+	generateBoolPermutationsIterator([...variables], 0, {});
