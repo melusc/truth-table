@@ -171,13 +171,13 @@ const parseOperationInternal = (input: Token[][]): AST => {
 		throw new IndexedError(
 			`Expected operator, got type "${
 				operator.type
-			}" with value "${toOriginalString(operator)}"`,
+			}" with value "${toOriginalString(operator)}".`,
 			operator.from,
 			operator.to,
 		);
 	}
 
-	if (operator.operator === Operator.not) {
+	if (operator.operator === Operator.not || input.length === 0) {
 		throw new IndexedError(
 			`Unexpected "${toOriginalString(operator)}".`,
 			operator.from,
@@ -202,7 +202,7 @@ export const parseOperation = (raw: string): AST => {
 	const tokens = tokenize(raw);
 
 	if (tokens.length === 0) {
-		throw new Error('Unexpected empty string');
+		throw new Error('Unexpected empty string.');
 	}
 
 	validate(tokens);

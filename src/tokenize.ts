@@ -103,7 +103,7 @@ export const tokenize = (input: string): Token[] => {
 		const characters = match[0];
 		const from = match.index;
 		if (typeof from !== 'number') {
-			throw new TypeError('Expected a number on match.index');
+			throw new TypeError('Expected a number on match.index.');
 		}
 
 		const to = from + characters.length;

@@ -335,7 +335,7 @@ await test(t11, () => {
 			parseOperation(t11);
 		},
 		{
-			message: 'Expected operator, got type "variable" with value "c"',
+			message: 'Expected operator, got type "variable" with value "c".',
 			from: 21,
 			to: 22,
 			name: 'IndexedError',
@@ -353,6 +353,34 @@ await test('Plain operator', () => {
 	assert.throws(() => {
 		parseOperation('&');
 	}, IndexedError);
+});
+
+await test('Missing right-hand side', () => {
+	assert.throws(
+		() => {
+			parseOperation('a &&');
+		},
+		{
+			message: 'Expected operator, got type "variable" with value "a".',
+			from: 0,
+			to: 1,
+			name: 'IndexedError',
+		},
+	);
+});
+
+await test('Missing left-hand side', () => {
+	assert.throws(
+		() => {
+			parseOperation('&& a');
+		},
+		{
+			message: 'Unexpected "&&".',
+			from: 0,
+			to: 2,
+			name: 'IndexedError',
+		},
+	);
 });
 
 await test('Valid variables with numbers', () => {
