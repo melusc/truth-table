@@ -17,7 +17,7 @@
 	],
 	"scripts": {
 		"fmt": "prettier -w . && eslint --fix",
-		"build": "rimraf dist && tsc",
+		"build": "rm -rf dist && tsc",
 		"test": "pnpm build && node --test dist/**/*.test.js"
 	},
 	"devDependencies": {
@@ -27,7 +27,6 @@
 		"@types/node": "^26.6.6",
 		"eslint": "^10.14.0",
 		"prettier": "^3.10.0",
-		"rimraf": "^6.1.4",
 		"typescript": "^7.0.2"
 	},
 	"packageManager": "pnpm@12.18.0",
